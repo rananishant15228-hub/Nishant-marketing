@@ -1,5 +1,43 @@
 <% layout('layouts/boilerplate') -%>
 
-<section class="hero-section">
-    I am Contact
+<section class="contact-section">
+    <div class="contact-content">
+        <div class="whatsapp">
+            <div class="whatsapp-logo">
+                <i class="fa-brands fa-whatsapp"></i>
+                <h3>Chat with us on WhatsApp</h3>
+                <h6>For quick enquiries or orders</h6>
+                <button id="whatsapp-btn">Open Whatsapp</button>
+            </div>
+            <div class="details">
+                <p> <i class="fa-solid fa-phone" style="color: rgb(0, 0, 0);"></i> +91 8512848405</p>
+                <p><i class="fa-solid fa-envelope" style="color: rgb(0, 0, 0);"></i>rananishant15228@gmail.com</p>
+                <p> <i class="fa-solid fa-location-dot" style="color: rgb(0, 0, 0);"></i> Near Bohra Public School,Shyam colony, 100feet road, Ballabgarh,Faridabad,Haryana-121004</p>
+            </div>
+        </div>
+         <div class="form">
+        <h1>Send us a message</h1>
+        <p>Tell us what you're looking for and we'll get back to you soon.</p>
+
+        <form class="enquiry-form" action="/contact" method="POST">
+            <div class="field">
+                <label for="name">Name *</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+
+            <div class="field">
+                <label for="phone">Phone number *</label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210"
+                       pattern="[0-9+\s\-]{10,15}" required>
+            </div>
+
+            <div class="field">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" placeholder="Tell us about your requirement..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-send">Send enquiry</button>
+        </form>
+    </div>
+    </div>
 </section>
