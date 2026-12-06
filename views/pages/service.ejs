@@ -1,5 +1,33 @@
 <% layout('layouts/boilerplate') -%>
 
-<section class="hero-section">
-    I am Service
+<section class="service-section">
+    <div class="service-container">
+        <header class="service-header">
+            <p class="service-eyebrow">What we do</p>
+            <h1 class="service-heading">Our Services</h1>
+        </header>
+
+        <% if (services.length === 0) { %>
+            <p class="service-empty">No services available right now.</p>
+        <% } else { %>
+            <div class="service-grid">
+                <% for (let card of services) { %>
+                    <a href="/service/<%=card.id%>">
+                        <article class="service-card">
+                        <% if (card.img && card.img.url) { %>
+                            <div class="service-card__media">
+                                <img src="<%= card.img.url %>" alt="<%= card.title %>" loading="lazy">
+                            </div>
+                        <% } %>
+                        <div class="service-card__body">
+                            <h2 class="service-card__title"><%= card.title %></h2>
+                            <p class="service-card__text"><%= card.description %></p>
+                            
+                        </div>
+                    </article>
+                    </a>
+                <% } %>
+            </div>
+        <% } %>
+    </div>
 </section>
