@@ -9,7 +9,6 @@ const connectToMongoDB = async () => {
     serverSelectionTimeoutMS: 5000,
     await service.deleteMany({});
     const inserted = await service.insertMany(dataServices);
-    console.log(inserted, inserted.length)
   } catch (err) {
     console.dir(err);
   }
